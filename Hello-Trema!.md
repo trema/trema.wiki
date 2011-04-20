@@ -98,7 +98,7 @@ Don't worry about it. Virtual network support is one of the powerful functions p
 
 ## Define a virtual swicth
 
-仮想スイッチを起動するには、次の内容の設定ファイルを <tt>trema</tt> コマンドと同じディレクトリに <tt>trema.conf</tt> として保存します。定義した仮想スイッチは <tt>trema run</tt> 実行時に自動的に起動します。
+To launch a virtual switch, you should add the following content to the configure file <tt>trema.conf</tt>, which is in the same directory with command <tt>trema</tt>. The defined virtual switch will be launched simutioualy.
 
 ```ruby
 vswitch {
@@ -106,34 +106,33 @@ vswitch {
 }
 ```
 
-datapath\_id は 64 ビットの任意の 16 進数を指定できます。適当な値を選んでください。
+datapath\_id is a 64-bit number in hexadecimal format, you can assign its value as you like.
 
+## Capture switch conenction event
 
-## スイッチ接続イベントの捕捉
-
-Trema は OpenFlow スイッチと接続が完了すると <tt>switch\_ready</tt> イベントを発生します。そこで、スイッチが接続したことを知るにはハンドラをセットし、<tt>switch\_ready</tt> イベントを捕捉すればよいことになります。このハンドラをセットするための API が <tt>set\_switch\_ready\_handler()</tt> です。次のように <tt>init\_trema()</tt> と <tt>start\_trema()</tt> の間で呼び出してください。
+Once Trema connects with OpenFlow switch, <tt>switch\_ready</tt> event is triggered. So that you can confirm its conenction by setting the event handler function for <tt>switch\_ready</tt> event. The function <tt>set\_switch\_ready\_handler()</tt> can be used to set event handler functions. Please invoke it between <tt>init\_trema()</tt> and <tt>start\_trema()</tt> as follows.
 
 ```c
 #include "trema.h"
 
-// ハンドラの定義
+// event handler definition
 static void handle_switch_ready( uint64_t datapath_id, void *user_data ) {
   info( "Hello %#llx from %s!", datapath_id, user_data );
 }
 
 int main( int argc, char *argv[] ) {
   init_trema( &argc, &argv );
-  set_switch_ready_handler( handle_switch_ready, argv[ 0 ] ); // ハンドラをセット
+  set_switch_ready_handler( handle_switch_ready, argv[ 0 ] ); // set event handler
   start_trema();
   return 0;
 }
 ```
 
-ここで <tt>set\_switch\_ready\_handler()</tt> の第一引数 <tt>handle\_switch\_ready</tt> はハンドラの関数ポインタです。第二引数はハンドラへ渡す任意のユーザデータで、ここでは実行ファイル名 ("hello\_trema") を渡しています。
+The first argument passed to <tt>set\_switch\_ready\_handler()</tt> is <tt>handle\_switch\_ready</tt>, which is the function pointer of the event handler function. The second arugment is for passsing user data, in the above example the execution file name ("hello\_trema") is passed.
 
 ハンドラ <tt>handle\_switch\_ready</tt> の中では得られた <tt>datapath\_id</tt> を <tt>info()</tt> で表示しています。
 
-## コンパイルと実行
+## Building and execution
 
 それではさっそくコンパイルして実行してみましょう。コンパイルと実行の手順はさきほどとまったく同じです。
 
@@ -151,7 +150,7 @@ Hello 0xabc from hello_trema!  # Ctrl-c で停止
 無事、仮想スイッチの datapath\_id が表示されました。後のチュートリアルではこの datapath\_id を使って実際にスイッチに対していろいろな操作をしてみましょう。
 
 
-# まとめ
+# Summary
 
 このチュートリアルではすべての Trema アプリケーションのテンプレートとなる "Hello trema!" アプリケーションを書きました。また、これを改造して OpenFlow 対応スイッチの datapath\_id を取得できるようにしました。学んだことは次の 6 つです。
 
