@@ -1,14 +1,14 @@
 # Trema tutorial
 
-The tutorial is explaining how to develope your own applications for the OpenFlow controller based on the Trema framework. It helps you get started for programming on Trema based on its powerful tool chains and useful library.
+This tutorial explains how to develop applications for the OpenFlow controller based on the framework of Trema. After the tutorial, you can implement various applications for your own OpenFlow controller in a simple way with less code by using powerful libraries and tool chains provided by Trema.
 
-You are expected with some background as follows.
+The intended audience of the tutorial is expected to have some experience in the following areas:
 
 * C programming experience
 * or Ruby programming experience
-* Basic knowledge of networking
+* Basic knowledge of computer network
 
-It does not matter even OpenFlow is completely new for you. The basic ideas of OpenFlow is not so hard to understand, we also explain them briefly in the tutorial. If you want to more about OpenFlow and its specification, please find more detail from its offical website.
+Don't worry about it, even if you have not heard of OpenFlow at all. In this tutorial, some new concepts of OpenFlow are also explained briefly in the tutorial. If you want to know more about OpenFlow specification, please find more details from its offical website.
 
 * [OpenFlow Whitepaper](http://www.openflowswitch.org/documents/openflow-wp-latest.pdf)
 * [OpenFlow Specification (version 1.0.0)](http://www.openflowswitch.org/documents/openflow-spec-v1.0.0.pdf)
@@ -17,11 +17,11 @@ It does not matter even OpenFlow is completely new for you. The basic ideas of O
 # Tutorial (Programming in C)
 
 * [[Hello-Trema]]
-* [[Handling switch information ]]
-* [[Dealing with Packet in]]
+* [[Query switch information]]
+* [[Handling Packet in]]
 
 
 # Tutorial (Programming in Ruby)
 
 * [[Hello-Trema (Ruby)]]
-* [[Handling switch information (Ruby)]]
+* [[Query switch information (Ruby)]]
