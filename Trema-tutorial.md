@@ -16,7 +16,7 @@ Don't worry about it, even if you have not heard of OpenFlow at all. The new con
 
 # Tutorial (Programming in C)
 
-* [[Hello-Trema]]
+* [[Hello Trema!]]
 * [[Query switch information]]
 * [[Handling Packet in]]
 
