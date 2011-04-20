@@ -1,5 +1,3 @@
-# How to run sample applications
-
 Trema is shipped with several sample applications found in `[trema]/src/examples` directory for demonstrating functions provided by Trema. This document shows how you can run and test these sample applications.
 
 Note that the samples are designed and implemented for demonstrating Trema and NOT intended to be used for production networks.
