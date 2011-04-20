@@ -1,19 +1,35 @@
-Trema is shipped with several sample applications found in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory for demonstrating functions provided by Trema. This document shows how you can run and test these sample applications.
-
-
-## Event dumper
-
-Event dumper ([src/examples/dumper](https://github.com/trema/trema/tree/master/src/examples/dumper)) is an application that outputs any OpenFlow related events on your terminal.
-
-From this application, you will learn how you can capture and handle OpenFlow related events with the manner of Trema.
+Event dumper ([src/examples/dumper](https://github.com/trema/trema/tree/master/src/examples/dumper)) is an sample controller that outputs any OpenFlow related events to your terminal. With this sample, you can learn how to capture and handle OpenFlow related events with the manner of Trema.
 
 You can run the event dumper with the following command:
 
 ```bash
-$ ./trema run -c ./src/examples/dumper/dumper.conf
+$ ./trema run ./objects/examples/dumper/dumper -c ./src/examples/dumper/dumper.conf
 ```
 
-This command starts a single OpenFlow switch and two virtual hosts (named "host1" and "host2") connected to the switch (do not surprise that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications!). And the dumper application captures any OpenFlow related events from the switch.
+This command starts a single OpenFlow switch and two virtual hosts (named "host1" and "host2") connected to the switch. Do not surprise that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications! And the dumper application captures any OpenFlow related events from the switch.
+
+```ruby
+# dumper.conf
+
+vswitch {
+  datapath_id "0xe0"
+}
+
+vhost( "host1" ) {
+  ip "192.168.0.1"
+  netmask "255.255.0.0"
+  mac "00:00:00:01:00:01"
+}
+
+vhost( "host2" ) {
+  ip "192.168.0.2"
+  netmask "255.255.0.0"
+  mac "00:00:00:01:00:02"
+}
+
+link "0xe0", "host1"
+link "0xe0", "host2"
+```
 
 Now you can send packets between these two virtual hosts using `trema send_packets` command and see several OpenFlow events are captured by the dumper. Open another terminal and try to run the following command:
 
@@ -21,7 +37,7 @@ Now you can send packets between these two virtual hosts using `trema send_packe
 $ ./trema send_packets --source host1 --dest host2 --n_pkts 10
 ```
 
-If it succeeds, Packet-In events are displayed as follows:
+Then you can see some Packet-In events are displayed as follows:
 
 ```
 [packet_in]
@@ -34,6 +50,8 @@ reason: 0
 data:
 000000010002000000010001080045000032000000004011ff67ffff0001f ...
 ```
+
+
 
 ## Learning switch
 
