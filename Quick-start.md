@@ -1,4 +1,4 @@
-Event dumper ([src/examples/dumper](https://github.com/trema/trema/tree/master/src/examples/dumper)) is an sample controller that outputs any OpenFlow related events to your terminal. With this sample, you can learn how to capture and handle OpenFlow related events with the manner of Trema.
+[Event dumper](https://github.com/trema/trema/tree/master/src/examples/dumper) is an sample controller that outputs any OpenFlow related events to your terminal. With this sample, you can learn how to capture and handle OpenFlow related events with the manner of Trema.
 
 You can run the event dumper with the following command:
 
@@ -6,7 +6,7 @@ You can run the event dumper with the following command:
 $ ./trema run ./objects/examples/dumper/dumper -c ./src/examples/dumper/dumper.conf
 ```
 
-This command starts a single OpenFlow switch (datapath ID = "0xabc") and two virtual hosts (named "host1" and "host2") connected to the switch as described in the configuration file (./src/examples/dumper/dumper.conf).
+This command starts a single OpenFlow switch (datapath ID = "0xabc") and two virtual hosts (named "host1" and "host2") connected to the switch as described in [the configuration file](https://github.com/trema/trema/blob/master/src/examples/dumper/dumper.conf).
 
 ```ruby
 vswitch {
