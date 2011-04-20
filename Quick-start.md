@@ -125,15 +125,14 @@ If the routing switch works correctly, the tx and rx counts should be identical.
 
 The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in `[trema]/src/examples`.
 
-Tutorial documents found in [trema]/doc also provide good guidance how to write a controller with C or Ruby programming language but unfortunately they are still work in progress and only written in Japanese at this moment.
+Tutorial documents [[Trema tutorial]] also provide good guidance how to write a controller with C or Ruby programming language but unfortunately they are still work in progress.
 
-If you are interested in details of features provided by Trema, [trema]/src/lib/trema.h should be the starting point of your journey.
+If you are interested in details of features provided by Trema, `[trema]/src/lib/trema.h` should be the starting point of your journey.
 
 
 ### Understanding IPC among functional modules
 
-If you are interested in developing an application consists of multiple processes and they require IPCs, the sample routing switch application ([trema]/src/examples/routing_switch) might be the starting point of your development. In addition, a tool named "tremashark" ([trema]/src/tremashark) that visualizes all IPC events
-should help to understand IPC messages/framework of Trema. See [trema]/src/tremashark/README for details.
+If you are interested in developing an application consists of multiple processes and they require IPCs, the sample routing switch application (`[trema]/src/examples/routing_switch`) might be the starting point of your development. In addition, a tool named "tremashark" (`[trema]/src/tremashark`) that visualizes all IPC events should help to understand IPC messages/framework of Trema. See `[trema]/src/tremashark/README` for details.
 
 ### Understanding core modules
 
