@@ -16,12 +16,12 @@ Don't worry about it, even if you have not heard of OpenFlow at all. The new con
 
 # Tutorial (Programming in C)
 
-* [[Hello Trema!]]
-* [[Query switch information]]
-* [[Handling Packet in]]
+1. [[Hello Trema!]]
+2. [[Query switch information]]
+3. [[Handling Packet in]]
 
 
 # Tutorial (Programming in Ruby)
 
-* [[Hello-Trema (Ruby)]]
-* [[Query switch information (Ruby)]]
+1. [[Hello-Trema (Ruby)]]
+2. [[Query switch information (Ruby)]]
