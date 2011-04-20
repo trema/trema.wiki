@@ -6,7 +6,7 @@ You can run the event dumper with the following command:
 $ ./trema run ./objects/examples/dumper/dumper -c ./src/examples/dumper/dumper.conf
 ```
 
-This command starts a single OpenFlow switch (datapath ID = "0xabc") and two virtual hosts (named "host1" and "host2") connected to the switch as described in [the configuration file](https://github.com/trema/trema/blob/master/src/examples/dumper/dumper.conf).
+This command starts a single OpenFlow switch (datapath ID = "0xabc") and two virtual hosts (named "host1" and "host2") connected to the switch as described in [Trema configuration file](https://github.com/trema/trema/blob/master/src/examples/dumper/dumper.conf).
 
 ```ruby
 vswitch {
