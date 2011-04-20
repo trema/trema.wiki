@@ -10,7 +10,7 @@ Before running sample applications, please make sure that you are a sudoable use
 
 ## Event dumper
 
-Event dumper (`[trema]/src/examples/dumper`) is an application that outputs any OpenFlow related events on your terminal.
+Event dumper ([src/examples/dumper](https://github.com/trema/trema/tree/master/src/examples/dumper)) is an application that outputs any OpenFlow related events on your terminal.
 
 From this application, you will learn how you can capture and handle OpenFlow related events with the manner of Trema.
 
