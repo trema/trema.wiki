@@ -27,8 +27,8 @@ vhost( "host2" ) {
   mac "00:00:00:01:00:02"
 }
 
-link "0xe0", "host1"
-link "0xe0", "host2"
+link "0xabc", "host1"
+link "0xabc", "host2"
 ```
 
 Do not surprise that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications!
