@@ -14,7 +14,7 @@ int main( int argc, char *argv[] ) {
 }
 ```
 
-"Hello trema!" is the simplest Trema program, and it is the mininum requirement (only in 8 lines) for a Trema application. 
+"Hello trema!" is the simplest Trema program, and it also contains the mininum requirement (only in 8 lines) for a Trema application. 
 
 We give a brief explaination on it.
 
@@ -66,21 +66,22 @@ According to its priority level, the output functions of Trema can be divided in
   start_trema();
 ```
 
-Trema のプログラムは Gtk などの一般的な GUI ライブラリと同じイベントドリブンモデルになっています。つまり、このメインループの中で OpenFlow のメッセージ到着やタイマなどのイベントを待ち、イベントの到着に応じて対応するハンドラを呼び出します。
+Trema programs are event-driven the same as Gtk or other general GUI libraries. In a word, in the main loop 
+some specific events or OpenFlow messages are waited, and corresponding handler functions are invoked when they arrive.
 
 ## Building and execution
 
-次のコマンドでコンパイルし、実行ファイル <tt>hello_trema</tt> を生成します。
+You can type following command to build it, and the executable program <tt>hello_trema</tt> is generated.
 
 ```c
 % gcc -o hello_trema hello_trema.c `./trema-config --cflags --libs`
 ```
 
-コンパイルできたらさっそく実行してみましょう。すべての Trema アプリケーションは <tt>trema run</tt> コマンドで実行することができます。
+If you have built it succefully, try to run it by <tt>trema run</tt>, which can be used to run any Trema applications.
 
 ```bash
 % ./trema run hello_trema
-Hello trema!  # Ctrl-c で停止
+Hello trema!  # It can be terminated by Ctrl-c.
 ```
 
 いかがでしょうか？ Trema のアプリケーションはとても簡単に書けることがわかったと思います。
