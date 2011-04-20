@@ -1,12 +1,5 @@
 Trema is shipped with several sample applications found in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory for demonstrating functions provided by Trema. This document shows how you can run and test these sample applications.
 
-Note that the samples are designed and implemented for demonstrating Trema and NOT intended to be used for production networks.
-
-
-## Pre-requirements
-
-Before running sample applications, please make sure that you are a sudoable user.
-
 
 ## Event dumper
 
