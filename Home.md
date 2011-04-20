@@ -1,5 +1,5 @@
-* [[Trema tutorial]]
 * [[Quick start]]
+* [[Trema tutorial]]
 
 
 ## 日本語
