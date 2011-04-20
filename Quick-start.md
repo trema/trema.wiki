@@ -125,7 +125,7 @@ If the routing switch works correctly, the tx and rx counts should be identical.
 
 The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in `[trema]/src/examples`.
 
-Tutorial documents [[Trema tutorial]] also provide good guidance how to write a controller with C or Ruby programming language but unfortunately they are still work in progress.
+[[Trema tutorial]] also provide good guidance how to write a controller with C or Ruby programming language but unfortunately they are still work in progress.
 
 If you are interested in details of features provided by Trema, `[trema]/src/lib/trema.h` should be the starting point of your journey.
 
