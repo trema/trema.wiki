@@ -6,13 +6,13 @@ You can run the event dumper with the following command:
 $ ./trema run ./objects/examples/dumper/dumper -c ./src/examples/dumper/dumper.conf
 ```
 
-This command starts a single OpenFlow switch and two virtual hosts (named "host1" and "host2") connected to the switch. Do not surprise that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications! And the dumper application captures any OpenFlow related events from the switch.
+This command starts a single OpenFlow switch (datapath ID = "0xabc") and two virtual hosts (named "host1" and "host2") connected to the switch as described in the configuration file (./src/examples/dumper/dumper.conf).
 
 ```ruby
 # dumper.conf
 
 vswitch {
-  datapath_id "0xe0"
+  datapath_id "0xabc"
 }
 
 vhost( "host1" ) {
@@ -31,13 +31,17 @@ link "0xe0", "host1"
 link "0xe0", "host2"
 ```
 
+Do not surprise that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications!
+
+After the environment is set up, the dumper application starts to capture OpenFlow related events from the switch.
+
 Now you can send packets between these two virtual hosts using `trema send_packets` command and see several OpenFlow events are captured by the dumper. Open another terminal and try to run the following command:
 
 ```bash
 $ ./trema send_packets --source host1 --dest host2 --n_pkts 10
 ```
 
-Then you can see some Packet-In events are displayed as follows:
+Now you can see some Packet-In events being captured:
 
 ```
 [packet_in]
@@ -50,7 +54,6 @@ reason: 0
 data:
 000000010002000000010001080045000032000000004011ff67ffff0001f ...
 ```
-
 
 
 ## Learning switch
