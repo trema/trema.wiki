@@ -8,7 +8,7 @@ The intended audience of the tutorial is expected to have some experience in the
 * or Ruby programming experience
 * Basic knowledge of computer network
 
-Don't worry about it, even if you have not heard of OpenFlow at all. In this tutorial, some new concepts of OpenFlow are also explained briefly in the tutorial. If you want to know more about OpenFlow specification, please find more details from its offical website.
+Don't worry about it, even if you have not heard of OpenFlow at all. The new concepts of OpenFlow are also explained briefly in this tutorial. If you want to know more about OpenFlow specification, please find more details from its offical website.
 
 * [OpenFlow Whitepaper](http://www.openflowswitch.org/documents/openflow-wp-latest.pdf)
 * [OpenFlow Specification (version 1.0.0)](http://www.openflowswitch.org/documents/openflow-spec-v1.0.0.pdf)
