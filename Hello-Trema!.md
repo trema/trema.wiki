@@ -84,20 +84,19 @@ If you have built it succefully, try to run it by <tt>trema run</tt>, which can 
 Hello trema!  # It can be terminated by Ctrl-c.
 ```
 
-いかがでしょうか？ Trema のアプリケーションはとても簡単に書けることがわかったと思います。
+How do you like Trema now? Hope you can enjoy developing your Trema applications in this simple way.
 
+# Try to connect with switch
 
-# スイッチを接続してみる
+Until now we have shown you the basic skeleton of a Trema application. We will try to develope a Trema application and make it connect to the real OpenFlow switch, and print out the unique ID of the OpenFlow switch ( it is also called Datapath unique ID, datapath\_id ). If you know the unique ID of the OpenFlow switch, you can further control it.
 
-ここまでで Trema アプリケーションのひながたができました。今度はこれを元にして、OpenFlow スイッチを実際に接続し、スイッチのユニーク ID (Datapath unique ID, datapath\_id とも呼ばれる) を出力するアプリケーションを書いてみましょう。スイッチのユニーク ID がわかれば、スイッチを実際に制御できるようになります。
+## Virtual OpenFlow switch
 
-## 仮想 OpenFlow スイッチ
+Wait a minute, is it OK even I have no OpenFlow switch?
 
-ちょっと待ってください。私は OpenFlow 対応スイッチを持っていませんが大丈夫でしょうか？
+Don't worry about it. Virtual network support is one of the powerful functions provided by Trema. You can run your Trema program based on the virtual topology, which consists of virtual OpenFlow switches and virtual hosts. It means that you can develop, test and run your Trema program without preparation of real OpenFlow switches. And your program can be used on the real hardware platform without any modification. OK, let us create a virtual switch first.
 
-心配いりません。Trema の最も強力な機能の一つとして仮想ネットワーク機能があります。これは仮想スイッチや仮想ホスト同士を接続した仮想的なネットワークトポロジ上でアプリケーションを実行する機能です。これによって、プログラマは実際に OpenFlow スイッチなどのハードウェアを準備しなくとも Trema の世界だけで開発やテストを完結できます。さらにすばらしいことに、こうして作ったアプリケーションは実際のハードウェア上でもそのまま動作します! それではこの機能を使って仮想スイッチを 1 つ作ってみましょう。
-
-## 仮想スイッチを定義する
+## Define a virtual swicth
 
 仮想スイッチを起動するには、次の内容の設定ファイルを <tt>trema</tt> コマンドと同じディレクトリに <tt>trema.conf</tt> として保存します。定義した仮想スイッチは <tt>trema run</tt> 実行時に自動的に起動します。
 
