@@ -1,4 +1,7 @@
 * [[Trema tutorial]]
-* [[Trema-チュートリアル]]
-
 * [[Quick start]]
+
+
+## 日本語
+
+* [[Trema-チュートリアル]]
