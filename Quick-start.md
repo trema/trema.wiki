@@ -9,8 +9,6 @@ $ ./trema run ./objects/examples/dumper/dumper -c ./src/examples/dumper/dumper.c
 This command starts a single OpenFlow switch (datapath ID = "0xabc") and two virtual hosts (named "host1" and "host2") connected to the switch as described in the configuration file (./src/examples/dumper/dumper.conf).
 
 ```ruby
-# dumper.conf
-
 vswitch {
   datapath_id "0xabc"
 }
