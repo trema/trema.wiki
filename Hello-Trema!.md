@@ -15,40 +15,41 @@ int main( int argc, char *argv[] ) {
 ```
 
 "Hello trema!" is the simplest Trema program, and it is the mininum requirement (only in 8 lines) for a Trema application. 
+
 We give a brief explaination on it.
 
 
-## ヘッダファイルのインクルード
+## Including Trema header file
 
-まず、すべての Trema アプリケーションは、頭に次の <tt>\#include</tt> 行がなくてはなりません。
+First, all of the Trema applications begin with <tt>\#include</tt>.
 
 ```c
 #include "trema.h"
 ```
 
-これによって、Trema アプリケーションに必要なヘッダファイルがすべて読み込まれます。
+It includes all necessary header files for all Trema applications.
 
-## 初期化
+## Initialization
 
-<tt>init_trema()</tt> はその名のとおり、Trema フレームワークの初期化を行います。
+<tt>init_trema()</tt> is invoked to initialize Trema framework. 
 
 ```c
   init_trema( &argc, &argv );
 ```
 
-<tt>main()</tt> の引数 <tt>argc</tt> と <tt>argv</tt> へのポインタを引数として渡していることに注意してください。これは、起動時のコマンドラインオプションをパーズするためです。今回はコマンドラインオプションは使いませんが、Trema が解釈するコマンドラインオプションについては後のチュートリアルで詳しく説明します。
+Please pay attention to the arguments <tt>argc</tt> and <tt>argv</tt> passed to <tt>main()</tt>. their data type is pointer. They are used to parse the option from runtime command line. Since in "Hello Trema" command line option is not used, we will explain how Trema parses the command line options later.
 
-## メッセージの出力
+## Output messages
 
-<tt>info()</tt> は Trema 標準のメッセージ出力関数の一つです。たとえば次のようにして使います。
+<tt>info()</tt> is one of the functions of Trema for printing out message. For example, it can be invoked as follows. 
 
 ```c
   info( "Hello trema!" );
 ```
 
-この例は引数として指定されたメッセージ "Hello trema!" を画面やログファイルに適切なフォーマットで出力します。
+In this example, "Hello trema!" is passed as one argument. It will be print out to stdio or log files in a specific format. 
 
-メッセージ出力関数は、重要度の順に次の 6 種類があります。メッセージレベルの設定やメッセージの出力先の設定については後のチュートリアルで説明します。
+According to its priority level, the output functions of Trema can be divided into six categories as follows. We will explain how to set message level and its output later.
 
 * <tt>critical()</tt>
 * <tt>error()</tt>
@@ -57,9 +58,9 @@ We give a brief explaination on it.
 * <tt>info()</tt>
 * <tt>debug()</tt>
 
-## メインループ
+## Main loop
 
-<tt>start_trema()</tt> は Trema のメインループを開始します。
+<tt>start_trema()</tt> is the start point of Trema main loop.
 
 ```c
   start_trema();
@@ -67,7 +68,7 @@ We give a brief explaination on it.
 
 Trema のプログラムは Gtk などの一般的な GUI ライブラリと同じイベントドリブンモデルになっています。つまり、このメインループの中で OpenFlow のメッセージ到着やタイマなどのイベントを待ち、イベントの到着に応じて対応するハンドラを呼び出します。
 
-## コンパイルと実行
+## Building and execution
 
 次のコマンドでコンパイルし、実行ファイル <tt>hello_trema</tt> を生成します。
 
