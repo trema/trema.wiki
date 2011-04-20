@@ -69,7 +69,7 @@ According to its priority level, the output functions of Trema can be divided in
 Trema programs are event-driven the same as Gtk or other general GUI libraries. In a word, in the main loop 
 some specific events or OpenFlow messages are waited, and corresponding handler functions are invoked when they arrive.
 
-## Building and execution
+## Build and execution
 
 You can type following command to build it, and the executable program <tt>hello_trema</tt> is generated.
 
@@ -130,33 +130,32 @@ int main( int argc, char *argv[] ) {
 
 The first argument passed to <tt>set\_switch\_ready\_handler()</tt> is <tt>handle\_switch\_ready</tt>, which is the function pointer of the event handler function. The second arugment is for passsing user data, in the above example the execution file name ("hello\_trema") is passed.
 
-ハンドラ <tt>handle\_switch\_ready</tt> の中では得られた <tt>datapath\_id</tt> を <tt>info()</tt> で表示しています。
+The function <tt>info()</tt> prints out the <tt>datapath\_id</tt> in the event handler function <tt>handle\_switch\_ready</tt>.
 
-## Building and execution
+## Build and execution
 
-それではさっそくコンパイルして実行してみましょう。コンパイルと実行の手順はさきほどとまったく同じです。
+OK, let us build and run it. The build method is the same as explained before.
 
 ```bash
 % gcc -o hello_trema hello_trema.c `./trema-config --cflags --libs`
 ```
 
-実行する前に、さきほどの設定ファイルが trema.conf として trema コマンドと同じディレクトリにあることを確認してください。
+Before run the program, please make sure the configure file named trema.conf and command trema are under the same directory.
 
 ```bash
 % ./trema run hello_trema
-Hello 0xabc from hello_trema!  # Ctrl-c で停止
+Hello 0xabc from hello_trema!  # You can terminate by Ctrl-c
 ```
 
-無事、仮想スイッチの datapath\_id が表示されました。後のチュートリアルではこの datapath\_id を使って実際にスイッチに対していろいろな操作をしてみましょう。
-
+You can see the datapath\_id of virtual switch is printed out correctly. We will show how to use the datapath\_id to control the real OpenFlow switch later.
 
 # Summary
 
-このチュートリアルではすべての Trema アプリケーションのテンプレートとなる "Hello trema!" アプリケーションを書きました。また、これを改造して OpenFlow 対応スイッチの datapath\_id を取得できるようにしました。学んだことは次の 6 つです。
+In this tutorial we have developed a program named "Hello trema!". It contains mandatory parts for all Trema applications. We also create another program and get datapath\_id successfully. What we have learned is summarized as follows. 
 
-* <tt>trema.h</tt> を <tt>\#include</tt> することによって必要なヘッダファイルを読み込む
-* <tt>init\_trema( &argc, &argv )</tt> で Trema を初期化
-* <tt>info()</tt> でメッセージを出力
-* <tt>start\_trema()</tt> でアプリケーションを開始
-* <tt>trema.conf</tt> 内の <tt>vswitch</tt> で仮想スイッチを定義
-* <tt>set\_switch\_ready\_handler()</tt> で <tt>switch\_ready</tt> イベントに対するハンドラを定義
+* <tt>trema.h</tt> contains all necessary header files for Trema applications.
+* <tt>init\_trema( &argc, &argv )</tt> is in charge of the initialization of Trema.
+* <tt>info()</tt> is used to print out messages.
+* <tt>start\_trema()</tt> is the start point of a Trema application.
+* How to use <tt>vswitch</tt> to define a virtual switch in <tt>trema.conf</tt>.
+* How to define the event handler for <tt>switch\_ready</tt> by invoking <tt>set\_switch\_ready\_handler()</tt>.
