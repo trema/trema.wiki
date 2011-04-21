@@ -37,7 +37,7 @@ It includes all necessary header files for Trema applications.
   init_trema( &argc, &argv );
 ```
 
-Please note that the arguments <tt>argc</tt> and <tt>argv</tt> are passed to <tt>main()</tt> as pointers. They are used to pass the runtime option from the command-line. Since the command-line option is not used in this program, we will explain how Trema handles command-line options later.
+Please note that the arguments <tt>argc</tt> and <tt>argv</tt> are passed to <tt>main()</tt> as pointers. They are used to parse the runtime option from the command-line. Since the command-line option is not used in this program, we will explain how Trema handles command-line options later.
 
 ## Printing out messages
 
