@@ -21,13 +21,13 @@ Let us give a brief explaination on it.
 
 ## Including Trema header file
 
-First, all of the Trema applications begin with <tt>\#include</tt>.
+First, all of the Trema applications begin with the line of <tt>\#include</tt>.
 
 ```c
 #include "trema.h"
 ```
 
-It includes all necessary header files for all Trema applications.
+It includes all necessary header files for Trema applications.
 
 ## Initialization
 
@@ -37,7 +37,7 @@ It includes all necessary header files for all Trema applications.
   init_trema( &argc, &argv );
 ```
 
-Please pay attention to the arguments <tt>argc</tt> and <tt>argv</tt> passed to <tt>main()</tt>. their data type is pointer. They are used to parse the option from runtime command line. Since in "Hello Trema" command line option is not used, we will explain how Trema parses the command line options later.
+Please note that the arguments <tt>argc</tt> and <tt>argv</tt> are passed to <tt>main()</tt>, whose data type is pointer. They are used to pass the runtime option from the command-line. Since the command-line option is not used in this program, we will explain how Trema handle command-line options later.
 
 ## Output messages
 
