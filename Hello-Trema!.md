@@ -1,7 +1,7 @@
 # Hello trema!
 
 Let us get started with the first Trema application "Hello trema". 
-Its source code is as follows:
+The message "Hello trema" is printed out, and the related source code is as follows:
 
 ```c
 #include "trema.h"
