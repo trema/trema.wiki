@@ -49,7 +49,7 @@ Please note that the arguments <tt>argc</tt> and <tt>argv</tt> are passed to <tt
 
 In the above example, "Hello trema!" is passed as an argument. It will be printed out to stdout or the log file in a specific format. 
 
-According to their severity levels, the functions of Trema can be divided into six categories as follows. We will explain how to set the severity level of a message and how to set the output location later.
+According to their severity levels, the functions of Trema can be divided into six categories as follows. We will explain how to set the severity level of a message and how to set the output location in Trema later.
 
 * <tt>critical()</tt>
 * <tt>error()</tt>
@@ -66,8 +66,8 @@ According to their severity levels, the functions of Trema can be divided into s
   start_trema();
 ```
 
-Trema programs are event-driven the same as Gtk or other general GUI libraries. In a word, in the main loop 
-some specific events or OpenFlow messages are waited, and corresponding handler functions are invoked when they arrive.
+Trema programs are event-driven, the same as Gtk and other general GUI libraries. In the main loop, 
+function waits for timer events or OpenFlow messages, and invokes corresponding handler functions when they arrive.
 
 ## Build and execution
 
