@@ -14,9 +14,9 @@ int main( int argc, char *argv[] ) {
 }
 ```
 
-"Hello trema!" is the simplest Trema program, and it also contains the mininum requirement (only in 8 lines) for a Trema application. 
+"Hello trema!" is the simplest Trema program, and it also contains the mandatory part for a Trema application. It is a program with only eight lines of source code.
 
-We give a brief explaination on it.
+Let us give a brief explaination on it.
 
 
 ## Including Trema header file
