@@ -98,7 +98,7 @@ Don't worry about it. Supporting virtual network is one of the powerful features
 
 ## Defining a virtual switch
 
-To launch a virtual switch, you should add the following lines to the configure file <tt>trema.conf</tt>, which lies in the same directory as command <tt>trema</tt>. Then the defined virtual switch launches simutiously.
+To launch a virtual switch, you should add the following lines to the configure file <tt>trema.conf</tt>, which lies in the same directory as command <tt>trema</tt>. Then the defined virtual switch launches on <tt>trema run</tt>.
 
 ```ruby
 vswitch {
