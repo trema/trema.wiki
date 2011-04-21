@@ -69,7 +69,7 @@ According to their severity levels, the functions of Trema can be divided into s
 Trema programs are event-driven, the same as Gtk and other general GUI libraries. In the main loop, 
 function waits for timer events or OpenFlow messages, and invokes corresponding handler functions when they arrive.
 
-## Build and execution
+## Building and execution
 
 You can type the following command to build it, and the executable program <tt>hello_trema</tt> is generated.
 
@@ -86,7 +86,7 @@ Hello trema!  # It can be terminated by Ctrl-c.
 
 How do you like Trema now? Hope you can enjoy developing your Trema applications in this way.
 
-# Connect it to a switch
+# Connecting it to a switch
 
 We have shown the basic format of a Trema program. In the following part, we try to develop another Trema application, connect it to a OpenFlow switch, and print out the unique ID of the OpenFlow switch ( it is also called Datapath unique ID, datapath\_id ). If you know the unique ID of the OpenFlow switch, you may further control it.
 
@@ -96,9 +96,9 @@ Wait a minute, is it OK even I do not have an OpenFlow switch?
 
 Don't worry about it. Supporting virtual network is one of the powerful features provided by Trema. Trema virtual network consists of virtual OpenFlow switches and virtual hosts. You can run your programs directly on the Trema virtual network. It means that you can develop, test and run your Trema programs without real OpenFlow switches. Moreover, your Trema programs can be used on the real hardware platform without any modification further. It sounds cool, right? OK, let us create a virtual switch first.
 
-## Define a virtual swicth
+## Defining a virtual swicth
 
-To launch a virtual switch, you should add the following content to the configure file <tt>trema.conf</tt>, which is in the same directory with command <tt>trema</tt>. The defined virtual switch will be launched simutioualy.
+To launch a virtual switch, you should add the following lines to the configure file <tt>trema.conf</tt>, which lies in the same directory as command <tt>trema</tt>. Then the defined virtual switch launches simutiously.
 
 ```ruby
 vswitch {
@@ -106,11 +106,11 @@ vswitch {
 }
 ```
 
-datapath\_id is a 64-bit number in hexadecimal format, you can assign its value as you like.
+datapath\_id is a 64-bit number in hexadecimal format, you can assign any proper value to it as you like.
 
-## Capture switch conenction event
+## Capturing switch conenction events
 
-Once Trema connects with OpenFlow switch, <tt>switch\_ready</tt> event is triggered. So that you can confirm its conenction by setting the event handler function for <tt>switch\_ready</tt> event. The function <tt>set\_switch\_ready\_handler()</tt> can be used to set event handler functions. Please invoke it between <tt>init\_trema()</tt> and <tt>start\_trema()</tt> as follows.
+Once a Trema program connects to an OpenFlow switch, the <tt>switch\_ready</tt> event is emitted. So that you can confirm the conenction by setting the event handler for <tt>switch\_ready</tt> event. In Trema, the function <tt>set\_switch\_ready\_handler()</tt> is used to set its event handler. Please invoke it between <tt>init\_trema()</tt> and <tt>start\_trema()</tt> as follows.
 
 ```c
 #include "trema.h"
