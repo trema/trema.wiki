@@ -71,13 +71,13 @@ function waits for timer events or OpenFlow messages, and invokes corresponding 
 
 ## Build and execution
 
-You can type following command to build it, and the executable program <tt>hello_trema</tt> is generated.
+You can type the following command to build it, and the executable program <tt>hello_trema</tt> is generated.
 
 ```c
 % gcc -o hello_trema hello_trema.c `./trema-config --cflags --libs`
 ```
 
-If you have built it succefully, try to run it by <tt>trema run</tt>, which can be used to run any Trema applications.
+If the executable program is generated successfully, try to run it by <tt>trema run</tt>. It is noted that <tt>trema run</tt> can be used to run any Trema applications.
 
 ```bash
 % ./trema run hello_trema
