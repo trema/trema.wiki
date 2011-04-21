@@ -39,17 +39,17 @@ It includes all necessary header files for Trema applications.
 
 Please note that the arguments <tt>argc</tt> and <tt>argv</tt> are passed to <tt>main()</tt>, whose data type is pointer. They are used to pass the runtime option from the command-line. Since the command-line option is not used in this program, we will explain how Trema handle command-line options later.
 
-## Output messages
+## Printing out messages
 
-<tt>info()</tt> is one of the functions of Trema for printing out message. For example, it can be invoked as follows. 
+<tt>info()</tt> is one of the functions of Trema for printing out messages. It is used as follows. 
 
 ```c
   info( "Hello trema!" );
 ```
 
-In this example, "Hello trema!" is passed as one argument. It will be print out to stdio or log files in a specific format. 
+In the above example, "Hello trema!" is passed as an argument. It will be printed out to stdout or the log file in a specific format. 
 
-According to its priority level, the output functions of Trema can be divided into six categories as follows. We will explain how to set message level and its output later.
+According to their severity levels, the functions of Trema can be divided into six categories as follows. We will explain how to set the severity level of a message and how to set the output location later.
 
 * <tt>critical()</tt>
 * <tt>error()</tt>
