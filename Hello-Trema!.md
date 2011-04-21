@@ -84,17 +84,17 @@ If the executable program is generated successfully, try to run it by <tt>trema 
 Hello trema!  # It can be terminated by Ctrl-c.
 ```
 
-How do you like Trema now? Hope you can enjoy developing your Trema applications in this simple way.
+How do you like Trema now? Hope you can enjoy developing your Trema applications in this way.
 
-# Try to connect with switch
+# Connect it to a switch
 
-Until now we have shown you the basic skeleton of a Trema application. We will try to develope a Trema application and make it connect to the real OpenFlow switch, and print out the unique ID of the OpenFlow switch ( it is also called Datapath unique ID, datapath\_id ). If you know the unique ID of the OpenFlow switch, you can further control it.
+We have shown the basic format of a Trema program. In the following part, we try to develop another Trema application, connect it to a OpenFlow switch, and print out the unique ID of the OpenFlow switch ( it is also called Datapath unique ID, datapath\_id ). If you know the unique ID of the OpenFlow switch, you may further control it.
 
 ## Virtual OpenFlow switch
 
-Wait a minute, is it OK even I have no OpenFlow switch?
+Wait a minute, is it OK even I do not have an OpenFlow switch?
 
-Don't worry about it. Virtual network support is one of the powerful functions provided by Trema. You can run your Trema program based on the virtual topology, which consists of virtual OpenFlow switches and virtual hosts. It means that you can develop, test and run your Trema program without preparation of real OpenFlow switches. And your program can be used on the real hardware platform without any modification. OK, let us create a virtual switch first.
+Don't worry about it. Supporting virtual network is one of the powerful features provided by Trema. Trema virtual network consists of virtual OpenFlow switches and virtual hosts. You can run your programs directly on the Trema virtual network. It means that you can develop, test and run your Trema programs without real OpenFlow switches. Moreover, your Trema programs can be used on the real hardware platform without any modification further. It sounds cool, right? OK, let us create a virtual switch first.
 
 ## Define a virtual swicth
 
