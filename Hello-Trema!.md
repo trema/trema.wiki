@@ -16,7 +16,7 @@ int main( int argc, char *argv[] ) {
 
 "Hello trema!" is the simplest Trema program, and it also contains the mandatory part for a Trema application. It is a program with only eight lines of source code.
 
-Let us give a brief explaination on it.
+Let us give a brief explanation on it.
 
 
 ## Including Trema header file
@@ -92,11 +92,11 @@ We have shown the basic format of a Trema program. In the following part, we try
 
 ## Virtual OpenFlow switch
 
-Wait a minute, is it OK even I do not have an OpenFlow switch?
+Wait a minute. Is it OK even I do not have an OpenFlow switch?
 
 Don't worry about it. Supporting virtual network is one of the powerful features provided by Trema. Trema virtual network consists of virtual OpenFlow switches and virtual hosts. You can run your programs directly on the Trema virtual network. It means that you can develop, test and run your Trema programs without real OpenFlow switches. Moreover, your Trema programs can be used on the real hardware platform without any modification further. It sounds cool, right? OK, let us create a virtual switch first.
 
-## Defining a virtual swicth
+## Defining a virtual switch
 
 To launch a virtual switch, you should add the following lines to the configure file <tt>trema.conf</tt>, which lies in the same directory as command <tt>trema</tt>. Then the defined virtual switch launches simutiously.
 
@@ -108,9 +108,9 @@ vswitch {
 
 datapath\_id is a 64-bit number in hexadecimal format, you can assign any proper value to it as you like.
 
-## Capturing switch conenction events
+## Capturing switch connection events
 
-Once a Trema program connects to an OpenFlow switch, the <tt>switch\_ready</tt> event is emitted. So that you can confirm the conenction by setting the event handler for <tt>switch\_ready</tt> event. In Trema, the function <tt>set\_switch\_ready\_handler()</tt> is used to set its event handler. Please invoke it between <tt>init\_trema()</tt> and <tt>start\_trema()</tt> as follows.
+Once a Trema program connects to an OpenFlow switch, the <tt>switch\_ready</tt> event is emitted; so that you can confirm the connection by setting the event handler for <tt>switch\_ready</tt> event. In Trema, the function <tt>set\_switch\_ready\_handler()</tt> is used to set its event handler. Please invoke it between <tt>init\_trema()</tt> and <tt>start\_trema()</tt> as follows.
 
 ```c
 #include "trema.h"
@@ -128,7 +128,7 @@ int main( int argc, char *argv[] ) {
 }
 ```
 
-The first arugment passed to <tt>handle\_switch\_ready</tt> is <tt>set\_switch\_ready\_handler()</tt>, it is a function pointer of the event handler. The second arugment is reserved for passsing user data. In the above example, the name of the execution file ("hello\_trema") is passed.
+The first argument passed to <tt>handle\_switch\_ready</tt> is <tt>set\_switch\_ready\_handler()</tt>, it is a function pointer of the event handler. The second argument is reserved for passing user data. In the above example, the name of the execution file ("hello\_trema") is passed.
 
 The function <tt>info()</tt> prints out the <tt>datapath\_id</tt> in the event handler <tt>handle\_switch\_ready</tt>.
 
