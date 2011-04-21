@@ -128,34 +128,34 @@ int main( int argc, char *argv[] ) {
 }
 ```
 
-The first argument passed to <tt>set\_switch\_ready\_handler()</tt> is <tt>handle\_switch\_ready</tt>, which is the function pointer of the event handler function. The second arugment is for passsing user data, in the above example the execution file name ("hello\_trema") is passed.
+The first arugment passed to <tt>handle\_switch\_ready</tt> is <tt>set\_switch\_ready\_handler()</tt>, it is a function pointer of the event handler. The second arugment is reserved for passsing user data. In the above example, the name of the execution file ("hello\_trema") is passed.
 
-The function <tt>info()</tt> prints out the <tt>datapath\_id</tt> in the event handler function <tt>handle\_switch\_ready</tt>.
+The function <tt>info()</tt> prints out the <tt>datapath\_id</tt> in the event handler <tt>handle\_switch\_ready</tt>.
 
-## Build and execution
+## Building and execution
 
-OK, let us build and run it. The build method is the same as explained before.
+The building method is the same as explained before. OK, let us build and run it. 
 
 ```bash
 % gcc -o hello_trema hello_trema.c `./trema-config --cflags --libs`
 ```
 
-Before run the program, please make sure the configure file named trema.conf and command trema are under the same directory.
+Please make sure the configure file named trema.conf and command trema lie in the same directory before running the program.
 
 ```bash
 % ./trema run hello_trema
 Hello 0xabc from hello_trema!  # You can terminate by Ctrl-c
 ```
 
-You can see the datapath\_id of virtual switch is printed out correctly. We will show how to use the datapath\_id to control the real OpenFlow switch later.
+You can see the datapath\_id of the virtual switch is printed out correctly. We show how to use the datapath\_id to control a real OpenFlow switch later.
 
 # Summary
 
-In this tutorial we have developed a program named "Hello trema!". It contains mandatory parts for all Trema applications. We also create another program and get datapath\_id successfully. What we have learned is summarized as follows. 
+In this tutorial, we have developed a program named "Hello trema!". It contains mandatory parts for all Trema applications. We have also created another program, and it prints out the datapath\_id correctly. What we learned is summarized as follows. 
 
 * <tt>trema.h</tt> contains all necessary header files for Trema applications.
 * <tt>init\_trema( &argc, &argv )</tt> is in charge of the initialization of Trema.
 * <tt>info()</tt> is used to print out messages.
 * <tt>start\_trema()</tt> is the start point of a Trema application.
-* How to use <tt>vswitch</tt> to define a virtual switch in <tt>trema.conf</tt>.
-* How to define the event handler for <tt>switch\_ready</tt> by invoking <tt>set\_switch\_ready\_handler()</tt>.
+* How to use <tt>vswitch</tt> to define a virtual switch in the Trema configure file <tt>trema.conf</tt>.
+* How to define a event handler for <tt>switch\_ready</tt> event by invoking <tt>set\_switch\_ready\_handler()</tt> function.
