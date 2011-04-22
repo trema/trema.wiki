@@ -1,6 +1,6 @@
 ## Where to start?
 
-The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in `[trema]/src/examples`.
+The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory.
 
 
 ***
