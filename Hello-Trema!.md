@@ -1,4 +1,4 @@
-# Hello trema!
+# Hello Trema!
 
 Let us get started with the first Trema application "Hello trema". 
 The message "Hello trema" is printed out, and the related source code is as follows:
