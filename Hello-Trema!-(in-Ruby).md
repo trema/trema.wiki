@@ -1,7 +1,7 @@
-# Hello trema!
+# Hello Trema! (in Ruby)
 
-OK それではさっそくチュートリアルの定番、"Hello trema!" から始めましょう!
-画面に "Hello trema!" メッセージを出力する Trema アプリケーションのソースコードは次のようになります:
+Let us get started with the first Trema application "Hello trema". 
+The message "Hello trema" is printed out, and the related source code is as follows:
 
 ```ruby
 class HelloController < Controller
@@ -11,9 +11,9 @@ class HelloController < Controller
 end
 ```
 
-このプログラムは Trema を使った最も簡単なプログラムであると同時に、すべての Trema アプリケーションに共通する最低限のテンプレートになっています。驚くべきことにたったの 5 行しかありません!
+"Hello trema!" is the simplest Trema program, and it also contains the mandatory part for a Trema application. It is a program with only five lines of source code.
 
-それでは、それぞれの部分について簡単に説明していきましょう。
+Let us give a brief explanation on it.
 
 ## Controller クラスの継承
 
