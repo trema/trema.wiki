@@ -14,113 +14,62 @@ Ruby In this tutorial, we develop an application to query switch information in 
 
 In order to get the information of an OpenFlow switch, you should send the features request message to it. 
 
-```c
-// create a features request message
-buffer *message = create_features_request( get_transaction_id() );
-// send out the message
-send_openflow_message( datapath_id, message );
-// free the buffer
-free_buffer( message );
+```ruby
+# create a features request message and send it out
+send_message FeaturesRequest.new, datapath_id
 ```
 
 When is the proper time to send a feature request message? The answer is after the preparation of OpenFlow switch is completed. You can send the message inside the event handler function of switch_ready, which we developed in the previous tutorial.
 
-```c
-static void
-handle_switch_ready( uint64_t datapath_id, void *user_data ) {
-  // create a features request message
-  buffer *message = create_features_request( get_transaction_id() );
-  // send out the message
-  send_openflow_message( datapath_id, message );
-  // free the buffer
-  free_buffer( message );
-}
+```ruby
+def switch_ready datapath_id
+  send_message FeaturesRequest.new, datapath_id
+end
 ```
 
 To handle the reply of features request, we should create a features_reply event handler function. A possible sample code of a features_reply event handler function is as follows, in which all information is printed out by <tt>info()</tt> function.
 
-```c
-static void
-handle_features_reply (
-  uint64_t datapath_id,
-  uint32_t transaction_id,
-  uint32_t n_buffers,
-  uint8_t n_tables,
-  uint32_t capabilities,
-  uint32_t actions,
-  const list_element *phy_ports,
-  void *user_data
-) {
-  info( "datapath_id: %#llx", datapath_id );
-  info( "transaction_id: %#lx", transaction_id );
-  info( "n_buffers: %lu", n_buffers );
-  info( "n_tables: %u", n_tables );
-  info( "capabilities: %lu", capabilities );
-  info( "actions: %lu", actions );
-  info( "#ports: %d", list_length_of( phy_ports ) );
-}
+```ruby
+def features_reply message
+  info "datapath_id: %#x" % message.datapath_id
+  info "transaction_id: %#x" % message.transaction_id
+  info "n_buffers: %u" % message.n_buffers
+  info "n_tables: %u" % message.n_tables
+  info "capabilities: %u" % message.capabilities
+  info "actions: %u" % message.actions
+  info "ports: %s" % message.ports.collect { | each | each.number }.sort.join( ", " )
+end
 ```
-
-In the above sample code, <tt>list\_length\_of</tt> is another standard function in Trema. It returns the number of elements.
 
 The final code is as follows.
 
-```c
-#include "trema.h"
+```ruby
+class SwitchInfoController < Controller
+  def switch_ready datapath_id
+    send_message FeaturesRequest.new, datapath_id
+  end
 
 
-static void
-handle_switch_ready( uint64_t datapath_id, void *user_data ) {
-  buffer *message = create_features_request( get_transaction_id() );
-  send_openflow_message( datapath_id, message );
-  free_buffer( message );
-}
-
-
-static void
-handle_features_reply (
-  uint64_t datapath_id,
-  uint32_t transaction_id,
-  uint32_t n_buffers,
-  uint8_t n_tables,
-  uint32_t capabilities,
-  uint32_t actions,
-  const list_element *phy_ports,
-  void *user_data
-) {
-  info( "datapath_id: %#llx", datapath_id );
-  info( "transaction_id: %#lx", transaction_id );
-  info( "n_buffers: %lu", n_buffers );
-  info( "n_tables: %u", n_tables );
-  info( "capabilities: %lu", capabilities );
-  info( "actions: %lu", actions );
-  info( "#ports: %d", list_length_of( phy_ports ) );
-}
-
-
-int
-main( int argc, char *argv[] ) {
-  init_trema( &argc, &argv );
-
-  set_switch_ready_handler( handle_switch_ready, NULL );
-  set_features_reply_handler( handle_features_reply, NULL );
-
-  start_trema();
-
-  return 0;
-}
+  def features_reply message
+    info "datapath_id: %#x" % message.datapath_id
+    info "transaction_id: %#x" % message.transaction_id
+    info "n_buffers: %u" % message.n_buffers
+    info "n_tables: %u" % message.n_tables
+    info "capabilities: %u" % message.capabilities
+    info "actions: %u" % message.actions
+    info "ports: %s" % message.ports.collect { | each | each.number }.sort.join( ", " )
+  end
+end
 ```
 
+## Execution
 
-## Building and execution
+OK, let us run it. 
 
-OK, let us build and run it. 
-
-```bash
-% gcc -o features_request features_request.c `./trema-config --cflags --libs`
+```irb
 % ./trema
 trema> vswitch { datapath_id "0xabc" }
-trema> app { path "./features_request" }
+trema> app { path "./switch_info.rb" }
 trema> run
 datapath_id: 0xabc
 transaction_id: 0x27aa0001
@@ -128,10 +77,10 @@ n_buffers: 256
 n_tables: 2
 capabilities: 135
 actions: 2047
-#ports: 1
+ports: 65534
 ```
 
-The information of the virtual swicth is shown as above, the <tt>datapath_id</tt> should be <tt>0xabc</tt> if it works well. Please note that the number of port is 1, and the port is used to control the OpenFlow switch. 
+The information of the virtual swicth is shown as above, the <tt>datapath_id</tt> should be <tt>0xabc</tt> if it works well. Please note that the number of port is 1 (shown as 65534), and the port is used to control the OpenFlow switch. 
 
 ## Increasing the number of ports
 
@@ -158,14 +107,14 @@ n_buffers: 256
 n_tables: 2
 capabilities: 135
 actions: 2047
-#ports: 2  # it has 2 ports
+ports: 1, 65534  # it has 2 ports
 datapath_id: 0xabc
 transaction_id: 0x7200001
 n_buffers: 256
 n_tables: 2
 capabilities: 135
 actions: 2047
-#ports: 2   # it has 2 ports
+ports: 1, 65534  # it has 2 ports
 ```
 
 # Summary
@@ -173,7 +122,7 @@ actions: 2047
 In this tutorial, we have developed an application to query the information of an OpenFlow switch. What we learned is summarized as follows. 
 
 * In order to get the information of an OpenFlow switch, you should send features request message first 
-* <tt>create\_features\_request()</tt> is in charge of creating features reqeust messages
-* <tt>send\_openflow\_message()</tt> is used to send messages
-* <tt>set\_features\_reply\_handler()</tt> is in charge of registering the handler of features reply messages
+* <<tt>FeaturesRequest.new</tt> is in charge of creating features reqeust messages
+* <tt>send\_message()</tt> is used to send messages
+* <tt>features\_reply()</tt> is handling features reply messages
 * How to use <tt>link</tt> to create a link between switches
