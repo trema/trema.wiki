@@ -53,7 +53,7 @@ OK, let us try to run it。It is noted that the command of <tt>trema run</tt> ca
 
 ```bash
 % ./trema run hello_trema.rb
-Hello trema!  # It can be terminated by Ctrl-c.
+Hello trema!  # it can be terminated by Ctrl-c.
 ```
 
 How do you like Trema now? Hope you can enjoy developing your Trema applications in this way.
@@ -103,7 +103,7 @@ Please make sure the configure file named trema.conf and command trema lie in th
 
 ```bash
 % ./trema run hello_trema.rb
-Hello 0xabc from hello_trema.rb!  # # It can be terminated by Ctrl-c.
+Hello 0xabc from hello_trema.rb!  # it can be terminated by Ctrl-c.
 ```
 
 You can see the datapath\_id of the virtual switch is printed out correctly. We show how to use the datapath\_id to control a real OpenFlow switch later.
