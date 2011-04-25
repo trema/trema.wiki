@@ -3,11 +3,11 @@
 In this tutorial, we develop an application to query switch information in more detail. The information that can be got from an OpenFlow switch is defined in the OpenFlow specification as follows.
 
 * datapath ID
-* buffer size of packets
-* number of flow table
+* max packets buffered at once
+* number of flow tables
 * capbility
 * OpenFlow actions supported
-* physical port information
+* information of physical ports
 
 
 ## Get switch information
@@ -17,27 +17,27 @@ In order to get the information of an OpenFlow switch, you should send the featu
 ```c
 // create a features request message
 buffer *message = create_features_request( get_transaction_id() );
-// send the message
+// send out the message
 send_openflow_message( datapath_id, message );
 // free the buffer
 free_buffer( message );
 ```
 
-When the message should be sent out? The answer is when the preparation of OpenFlow switch is OK. You can send the message inside the event handler function of switch_ready, which we have learned in the previous tutorial.
+When is the proper time to send a feature request message? The answer is after the preparation of OpenFlow switch is completed. You can send the message inside the event handler function of switch_ready, which we developed in the previous tutorial.
 
 ```c
 static void
 handle_switch_ready( uint64_t datapath_id, void *user_data ) {
   // create a features request message
   buffer *message = create_features_request( get_transaction_id() );
-  // send the created message
+  // send out the message
   send_openflow_message( datapath_id, message );
   // free the buffer
   free_buffer( message );
 }
 ```
 
-To handle the reply of features request, we should create a features_reply event handler function. In the following example of a features_reply event handler function, all kinds of information is printed out by <tt>info()</tt> function.
+To handle the reply of features request, we should create a features_reply event handler function. A possible sample code of a features_reply event handler function is as follows, in which all information is printed out by <tt>info()</tt> function.
 
 ```c
 static void
@@ -61,7 +61,7 @@ handle_features_reply (
 }
 ```
 
-In the above code, <tt>list\_length\_of</tt> is another standard function in Trema. It returns the number of elements.
+In the above sample code, <tt>list\_length\_of</tt> is another standard function in Trema. It returns the number of elements.
 
 The final code is as follows.
 
@@ -131,25 +131,24 @@ actions: 2047
 #ports: 1
 ```
 
-The correct information of virtual swicth is shown as above, the <tt>datapath_id</tt> should be <tt>0xabc</tt>. 
-Please note that the number of port is 1 and the port is used by OpenFlow controller. 
+The information of the virtual swicth is shown as above, the <tt>datapath_id</tt> should be <tt>0xabc</tt> if it works well. Please note that the number of port is 1, and the port is used to control the OpenFlow switch. 
 
 ## Increasing the number of ports
 
-Let us have more fun! First, increase the port number and confirm the information from the newly added port. As following code shows, we first add a switch <tt>0xdef</tt>. 
-
-```irb
-trema> link switch_name_1, switch_name_2
-```
-
-Then we connect the previous switch with the new one. The connection is completed by command link.
+Let us have more fun! First, increase the port number and then confirm the information from the newly added port. As following code shows, we first add a switch <tt>0xdef</tt>. Then we connect the previous switch with the new one. 
 
 ```irb
 trema> vswitch { datapath_id "0xdef" }
 trema> link "0xabc", "0xdef"  # switch 0xabc is connected to a port of switch 0xdef
 ```
 
-When the above line is executed, each switch consists of two ports: one is connected to the controller and other is connected the switch.
+The connection is completed by link, whose synax is as follows.
+
+```irb
+trema> link switch_name_1, switch_name_2
+```
+
+When the code is executed, each switch consists of two ports: one is connected to the controller and the other is connected the other switch.
 
 ```irb
 trema> run
@@ -169,15 +168,12 @@ actions: 2047
 #ports: 2   # it has 2 ports
 ```
 
-
-
-
 # Summary
 
-In this tutorial, we have developed an application to query the information of an OpenFlow switch.What we learned is summarized as follows. 
+In this tutorial, we have developed an application to query the information of an OpenFlow switch. What we learned is summarized as follows. 
 
 * In order to get the information of an OpenFlow switch, you should send features request message first 
-* <tt>create\_features\_request()</tt> is in charge of creating features reqeust message
+* <tt>create\_features\_request()</tt> is in charge of creating features reqeust messages
 * <tt>send\_openflow\_message()</tt> is used to send messages
-* <tt>set\_features\_reply\_handler()</tt> is in charge of registering the handler of features reply message
+* <tt>set\_features\_reply\_handler()</tt> is in charge of registering the handler of features reply messages
 * How to use <tt>link</tt> to create a link between switches
