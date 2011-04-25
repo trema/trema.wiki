@@ -49,7 +49,7 @@ According to their severity levels, the functions of Trema can be divided into s
 
 ## Execution
 
-OK, let us try to run it。It is noted that the command of <tt>trema run</tt> can be used to run any Trema applications.
+OK, let us try to run it. It is noted that the command of <tt>trema run</tt> can be used to run any Trema applications.
 
 ```bash
 % ./trema run hello_trema.rb
