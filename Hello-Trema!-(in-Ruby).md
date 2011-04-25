@@ -15,11 +15,12 @@ end
 
 Let us give a brief explanation on it.
 
-## Controller クラスの継承
+## Inheritance from class Controller
 
-すべての Trema アプリケーションは Controller クラスを継承します。Controller クラスにはいろいろなメソッドが予約/定義されており、必要な初期化などを裏でやってくれます。
+All of the Trema applications inherit from class Controller. 
+Various methods are declared or defined and the implicit initialization is also implemented in class Controller.
 
-たとえば <tt>start</tt> メソッドを定義しておくと、起動時に自動的に呼ばれます。
+For example, <tt>start</tt> method is defined and invoked automatically at runtime.
 
 ```ruby
   def start
@@ -27,17 +28,17 @@ Let us give a brief explanation on it.
   end
 ```
 
-## メッセージの出力
+## Printing out messages
 
-<tt>info()</tt> は Trema 標準のメッセージ出力関数の一つです。たとえば次のようにして使います。
+<tt>info()</tt> is one of the functions of Trema for printing out messages. It is used as follows. 
 
 ```ruby
   info( "Hello trema!" );
 ```
 
-この例は引数として指定されたメッセージ "Hello trema!" を画面やログファイルに適切なフォーマットで出力します。
+In the above example, "Hello trema!" is passed as an argument. It will be printed out to stdout or the log file in a specific format. 
 
-メッセージ出力関数は、重要度の順に次の 6 種類があります。メッセージレベルの設定やメッセージの出力先の設定については後のチュートリアルで説明します。
+According to their severity levels, the functions of Trema can be divided into six categories as follows. We will explain how to set the severity level of a message and how to set the output location in Trema later.
 
 * <tt>critical()</tt>
 * <tt>error()</tt>
@@ -46,30 +47,31 @@ Let us give a brief explanation on it.
 * <tt>info()</tt>
 * <tt>debug()</tt>
 
-## 実行
+## Execution
 
-さっそく実行してみましょう。すべての Trema アプリケーションは <tt>trema run</tt> コマンドで実行することができます。
+OK, let us try to run it。It is noted that the command of <tt>trema run</tt> can be used to run any Trema applications.
 
 ```bash
 % ./trema run hello_trema.rb
-Hello trema!  # Ctrl-c で停止
+Hello trema!  # It can be terminated by Ctrl-c.
 ```
 
-いかがでしょうか？ Trema のアプリケーションはとても簡単に書けることがわかったと思います。
+How do you like Trema now? Hope you can enjoy developing your Trema applications in this way.
 
-# スイッチを接続してみる
 
-ここまでで Trema アプリケーションのひながたができました。今度はこれを元にして、OpenFlow スイッチを実際に接続し、スイッチのユニーク ID (Datapath unique ID, datapath\_id とも呼ばれる) を出力するアプリケーションを書いてみましょう。スイッチのユニーク ID がわかれば、スイッチを実際に制御できるようになります。
+# Connecting it to a switch
 
-## 仮想 OpenFlow スイッチ
+We have shown the basic format of a Trema program. In the following part, we try to develop another Trema application, connect it to a OpenFlow switch, and print out the unique ID of the OpenFlow switch ( it is also called Datapath unique ID, datapath_id ). If you know the unique ID of the OpenFlow switch, you may further control it.
 
-ちょっと待ってください。私は OpenFlow 対応スイッチを持っていませんが大丈夫でしょうか？
+## Virtual OpenFlow switch
 
-心配いりません。Trema の最も強力な機能の一つとして仮想ネットワーク機能があります。これは仮想スイッチや仮想ホスト同士を接続した仮想的なネットワークトポロジ上でアプリケーションを実行する機能です。これによって、プログラマは実際に OpenFlow スイッチなどのハードウェアを準備しなくとも Trema の世界だけで開発やテストを完結できます。さらにすばらしいことに、こうして作ったアプリケーションは実際のハードウェア上でもそのまま動作します! それではこの機能を使って仮想スイッチを 1 つ作ってみましょう。
+Wait a minute. Is it OK even I do not have an OpenFlow switch?
 
-## 仮想スイッチを定義する
+Don't worry about it. Supporting virtual network is one of the powerful features provided by Trema. Trema virtual network consists of virtual OpenFlow switches and virtual hosts. You can run your programs directly on the Trema virtual network. It means that you can develop, test and run your Trema programs without real OpenFlow switches. Moreover, your Trema programs can be used on the real hardware platform without any modification further. It sounds cool, right? OK, let us create a virtual switch first.
 
-仮想スイッチを起動するには、次の内容の設定ファイルを <tt>trema</tt> コマンドと同じディレクトリに <tt>trema.conf</tt> として保存します。定義した仮想スイッチは <tt>trema run</tt> 実行時に自動的に起動します。
+## Defining a virtual switch
+
+To launch a virtual switch, you should add the following lines to the configure file <tt>trema.conf</tt>, which lies in the same directory as command <tt>trema</tt>. Then the defined virtual switch launches automatically when <tt>trema run</tt> is executed.
 
 ```ruby
 vswitch {
