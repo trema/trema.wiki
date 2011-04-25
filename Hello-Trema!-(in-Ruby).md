@@ -79,11 +79,11 @@ vswitch {
 }
 ```
 
-datapath\_id は 64 ビットの任意の 16 進数を指定できます。適当な値を選んでください。
+datapath\_id is a 64-bit number in hexadecimal format, you can assign any proper value to it as you like.
 
-## スイッチ接続イベントの捕捉
+## Capturing switch connection events
 
-Trema は OpenFlow スイッチと接続が完了すると <tt>switch\_ready</tt> イベントを発生します。そこで、スイッチが接続したことを知るには <tt>switch\_ready</tt> ハンドラメソッドを定義し、<tt>switch\_ready</tt> イベントを捕捉すればよいことになります。
+Once a Trema program connects to an OpenFlow switch, the <tt>switch\_ready</tt> event is emitted; so that you can confirm the connection by setting the event handler for <tt>switch\_ready</tt> event. 
 
 ```ruby
 class HelloController < Controller
@@ -93,26 +93,26 @@ class HelloController < Controller
 end
 ```
 
-ハンドラ <tt>switch\_ready</tt> の中では得られた <tt>datapath\_id</tt> を <tt>info()</tt> で表示しています。
+The function <tt>info()</tt> prints out the <tt>datapath\_id</tt> which is got in the event handler <tt>switch\_ready</tt>.
 
-## 実行
+## Execution
 
-それではさっそく実行してみましょう。手順はさきほどとまったく同じです。
-実行する前に、さきほどの設定ファイルが trema.conf として trema コマンドと同じディレクトリにあることを確認してください。
+OK, let us run it. The execution method is the same as explained before.  
+
+Please make sure the configure file named trema.conf and command trema lie in the same directory before running the program.
 
 ```bash
 % ./trema run hello_trema.rb
-Hello 0xabc from hello_trema.rb!  # Ctrl-c で停止
+Hello 0xabc from hello_trema.rb!  # # It can be terminated by Ctrl-c.
 ```
 
-無事、仮想スイッチの datapath\_id が表示されました。後のチュートリアルではこの datapath\_id を使って実際にスイッチに対していろいろな操作をしてみましょう。
+You can see the datapath\_id of the virtual switch is printed out correctly. We show how to use the datapath\_id to control a real OpenFlow switch later.
 
+# Summary
 
-# まとめ
+In this tutorial, we have developed a program named "Hello trema!". It contains mandatory parts for all Trema applications. We have also created another program, and it prints out the datapath\_id correctly. What we learned is summarized as follows. 
 
-このチュートリアルではすべての Trema アプリケーションのテンプレートとなる "Hello trema!" アプリケーションを書きました。また、これを改造して OpenFlow 対応スイッチの datapath\_id を取得できるようにしました。学んだことは次の 6 つです。
-
-* すべての Trema アプリは <tt>Controller</tt> クラスを継承
-* <tt>info()</tt> でメッセージを出力
-* <tt>trema.conf</tt> 内の <tt>vswitch</tt> で仮想スイッチを定義
-* <tt>switch\_ready()</tt> メソッドで <tt>switch\_ready</tt> イベントに対するハンドラを定義
+* All of the Trema applications written in Ruby inherit from class Controller. 
+* <tt>info()</tt> is used to print out messages.
+* How to use <tt>vswitch</tt> to define a virtual switch in the Trema configure file <tt>trema.conf</tt>.
+* How to define a event handler for <tt>switch\_ready</tt> event by invoking <tt>set\_switch\_ready\_handler()</tt> function.
