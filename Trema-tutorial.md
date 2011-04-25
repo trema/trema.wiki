@@ -14,14 +14,14 @@ Don't worry about it, even if you have not heard of OpenFlow at all. The new con
 * [OpenFlow Specification (version 1.0.0)](http://www.openflowswitch.org/documents/openflow-spec-v1.0.0.pdf)
 
 
-# Tutorial (Programming in C)
+# Tutorial (programming in C)
 
 1. [[Hello Trema!]]
 2. [[Query switch information]]
 3. [[Handling Packet in]]
 
 
-# Tutorial (Programming in Ruby)
+# Tutorial (programming in Ruby)
 
-1. [Hello Trema!](https://github.com/trema/trema/wiki/Hello-Trema!-in-ruby)
+1. [Hello Trema! (Ruby)](https://github.com/trema/trema/wiki/Hello-Trema!-in-ruby)
 2. [[Query switch information (Ruby)]]
