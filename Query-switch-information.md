@@ -131,25 +131,25 @@ actions: 2047
 #ports: 1
 ```
 
-うまく仮想スイッチの情報を表示できました。ここでは、<tt>datapath_id</tt> が <tt>0xabc</tt> になっていることと、ポートの数はスイッチのコントロールポート 1 つだけであることに注目してください。
+The correct information of virtual swicth is shown as above, the <tt>datapath_id</tt> should be <tt>0xabc</tt>. 
+Please note that the number of port is 1 and the port is used by OpenFlow controller. 
 
+## Increasing the number of ports
 
-## Increase the number of ports
-
-もうちょっと遊んでみましょう。スイッチのポートを増やし、表示されるスイッチ情報に反映されることを確認します。スイッチにポートを増やすには、次のようにあたらしくスイッチ <tt>0xdef</tt> を追加し、スイッチ間にリンクを張ります。リンクを張るには、次の link ディレクティブを使います。
+Let us have more fun! First, increase the port number and confirm the information from the newly added port. As following code shows, we first add a switch <tt>0xdef</tt>. 
 
 ```irb
-trema> link スイッチ名1, スイッチ名2
+trema> link switch_name_1, switch_name_2
 ```
 
-さきほどのセッションに続けて、次のように入力します。
+Then we connect the previous switch with the new one. The connection is completed by command link.
 
 ```irb
 trema> vswitch { datapath_id "0xdef" }
-trema> link "0xabc", "0xdef"  # スイッチ 0xabc と 0xdef にポートがひとつ追加される
+trema> link "0xabc", "0xdef"  # switch 0xabc is connected to a port of switch 0xdef
 ```
 
-実行すると、スイッチが 2 つになりポートの数もそれぞれ 2 つずつ (コントロールポート + スイッチ間接続のポート) になります。
+When the above line is executed, each switch consists of two ports: one is connected to the controller and other is connected the switch.
 
 ```irb
 trema> run
@@ -159,14 +159,14 @@ n_buffers: 256
 n_tables: 2
 capabilities: 135
 actions: 2047
-#ports: 2  # ポートが 2 つになった
+#ports: 2  # it has 2 ports
 datapath_id: 0xabc
 transaction_id: 0x7200001
 n_buffers: 256
 n_tables: 2
 capabilities: 135
 actions: 2047
-#ports: 2  # ポートが 2 つになった
+#ports: 2   # it has 2 ports
 ```
 
 
@@ -174,10 +174,10 @@ actions: 2047
 
 # Summary
 
-このチュートリアルではスイッチの情報を取得する Trema アプリケーションを書きました。学んだことは次の 5 つです。
+In this tutorial, we have developed an application to query the information of an OpenFlow switch.What we learned is summarized as follows. 
 
-* スイッチに features request メッセージを送るとスイッチの情報を取得できる
-* <tt>create\_features\_request()</tt> で features reqeust メッセージを作る
-* <tt>send\_openflow\_message()</tt> で作ったメッセージを送る
-* <tt>set\_features\_reply\_handler()</tt> で features reply メッセージのハンドラを登録
-* <tt>link</tt> でスイッチ間にリンクを作ることができる
+* In order to get the information of an OpenFlow switch, you should send features request message first 
+* <tt>create\_features\_request()</tt> is in charge of creating features reqeust message
+* <tt>send\_openflow\_message()</tt> is used to send messages
+* <tt>set\_features\_reply\_handler()</tt> is in charge of registering the handler of features reply message
+* How to use <tt>link</tt> to create a link between switches
