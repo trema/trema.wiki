@@ -1,6 +1,6 @@
 # Query switch information
 
-In this tutorial, we develop an application to query switch information in more detail. The information that can be got from an OpenFlow switch is defined in the OpenFlow specification as follows.
+Ruby In this tutorial, we develop an application to query switch information in more detail. The information that can be got from an OpenFlow switch is defined in the OpenFlow specification as follows.
 
 * datapath ID
 * max packets buffered at once
