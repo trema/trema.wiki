@@ -23,5 +23,5 @@ Don't worry about it, even if you have not heard of OpenFlow at all. The new con
 
 # Tutorial (Programming in Ruby)
 
-1. [Hello Trema!](https://github.com/trema/trema/wiki/Hello-trema!-Ruby)
+1. [Hello Trema!](https://github.com/trema/trema/wiki/Hello-Trema!-in-ruby)
 2. [[Query switch information (Ruby)]]
