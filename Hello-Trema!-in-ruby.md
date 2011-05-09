@@ -18,7 +18,7 @@ Let us give a brief explanation on it.
 ## Inheritance from class Controller
 
 All of the Trema applications inherit from class Controller. 
-Various methods are declared or defined and the implicit initialization is also implemented in class Controller.
+Various methods are reserved or defined and the implicit initialization is also implemented in class Controller.
 
 For example, <tt>start</tt> method is defined and invoked automatically at runtime.
 
