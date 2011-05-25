@@ -1,5 +1,6 @@
+* [How to Install](https://github.com/trema/trema/tree/master/INSTALL)
 * [[Quick Start]]
-* [[Trema tutorial]]
+* [[Trema Tutorial]]
 
 
 ## 日本語
