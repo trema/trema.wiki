@@ -1,4 +1,4 @@
-* [How to Install](https://github.com/trema/trema/tree/master/INSTALL)
+* [How to Install](https://github.com/trema/trema/raw/master/INSTALL)
 * [[Quick Start]]
 * [[Trema Tutorial]]
 
