@@ -1,6 +1,6 @@
 ## Where to start?
 
-The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory.
+The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory and [trema/app](https://github.com/trema/apps) repositorie.
 
 
 ***
@@ -64,7 +64,7 @@ data:
 
 ## Learning switch
 
-Learning switch (`[trema]/src/examples/learning_switch`) is an application that emulates a layer 2 switch consists of a single OpenFlow switch.
+[Learning switch](https://github.com/trema/trema/tree/master/src/examples/learning_switch) is an application that emulates a layer 2 switch consists of a single OpenFlow switch.
 
 From this application, you will learn how you can send OpenFlow messages to OpenFlow switches respond to Packet-In events and how you can set a periodic timer event with the manner of Trema.
 
@@ -101,15 +101,15 @@ If the learning switch works correctly, the tx and rx should be identical.
 
 ## Routing switch
 
-Routing switch (`[trema]/src/examples/routing_switch`) is an application that emulates a virtual layer 2 switch formed by multiple OpenFlow switches. For routing traffic among these switches, network topology
-is retrieved from separated application named "topology" (`[trema]/src/examples/topology`) and a shortest path algorithm (Dijkstra's algorithm) is implemented.
+[Routing switch](https://github.com/trema/apps/tree/master/routing_switch) is an application that emulates a virtual layer 2 switch formed by multiple OpenFlow switches. For routing traffic among these switches, network topology
+is retrieved from separated application named "[topology](https://github.com/trema/apps/tree/master/topology)" and a shortest path algorithm (Dijkstra's algorithm) is implemented.
 
 From this application, you will learn how you can interact with other applications via an IPC mechanism provided by Trema.
 
 You can run the routing switch with the following command:
 
 ```bash
-$ ./trema run -c ./src/examples/routing_switch/routing_switch_fullmesh.conf
+$ ./trema run -c ../apps/routing_switch/routing_switch_fullmesh.conf
 ```
 
 This command starts four OpenFlow switches and four virtual hosts (named "host1", "host2", "host3", and "host4"). Each switch has a single host and switches are connected in full-mesh topology.
