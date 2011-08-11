@@ -11,8 +11,10 @@
 * スタンフォード環境の LLDP 対応 (すぎょう)
  * 再起動待ち
 
+* messenger を zeromq 化する (たかみや)
+
 * プロセス間のデータ共有フレームワーク (すぎょう)
  * memcached, sqlite
  * なにかユースケースほしいな
 
-* messenger を zeromq 化する (たかみや)
+
