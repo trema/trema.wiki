@@ -1,7 +1,5 @@
 * 誰でも ccrb を再起動できるようにしておく
 
-* routing switch 一派 (トポロジ etc.) を trema/apps に移す (すぎょう)
-
 * テストコード
  * コンパイルされていないテストコードを復活 (switchmanager, switch, filter) (すぎょう)
  * 新しい mock 方式に移行 (全員)
