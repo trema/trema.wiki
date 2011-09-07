@@ -143,7 +143,7 @@ The building method is the same as explained before. OK, let us build and run it
 Please make sure the configure file named trema.conf and command trema lie in the same directory before running the program.
 
 ```bash
-% ./trema run hello_trema
+% ./trema run -c ./trema.conf ./hello_trema
 Hello 0xabc from hello_trema!  # You can terminate by Ctrl-c
 ```
 
