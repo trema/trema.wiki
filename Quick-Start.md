@@ -1,6 +1,6 @@
 ## Where to start?
 
-The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore sample applications in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory and [trema/app](https://github.com/trema/apps) repository.
+The best way to learn how to develop your own OpenFlow controller on top of Trema at this moment is to explore the sample applications in [src/examples](https://github.com/trema/trema/tree/master/src/examples) directory and [trema/app](https://github.com/trema/apps) repository.
 
 
 ***
@@ -37,7 +37,7 @@ link "0xabc", "host1"
 link "0xabc", "host2"
 ```
 
-Do not surprise that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications!
+Don't be surprised that Trema has an integrated OpenFlow network emulator and you do not need to prepare OpenFlow switches and end-hosts for testing controller applications!
 
 After the environment is set up, the dumper application starts to capture OpenFlow related events from the switch.
 
@@ -64,7 +64,7 @@ data:
 
 ## Learning switch
 
-[Learning switch](https://github.com/trema/trema/tree/master/src/examples/learning_switch) is an application that emulates a layer 2 switch consists of a single OpenFlow switch.
+[Learning switch](https://github.com/trema/trema/tree/master/src/examples/learning_switch) is an application that emulates a layer 2 switch consisting of a single OpenFlow switch.
 
 From this application, you will learn how you can send OpenFlow messages to OpenFlow switches respond to Packet-In events and how you can set a periodic timer event with the manner of Trema.
 
@@ -82,7 +82,7 @@ Try `trema send_packets` to send packets from host1 to host2. This eventually ge
 $ ./trema send_packets --source host1 --dest host2 --n_pkts 10
 ```
 
-Let's see packets are properly forwarded by the learning switch. You can show sender and receiver's statistics with `trema show_stats` command.
+Let's see how packets are properly forwarded by the learning switch. You can view sender and receiver's statistics with `trema show_stats` command.
 
 ```bash
 $ ./trema show_stats host1 --tx
