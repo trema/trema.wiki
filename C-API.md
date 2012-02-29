@@ -1,4 +1,0 @@
-```
-$ cd trema
-$ doxygen
-```
