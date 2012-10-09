@@ -1,1 +1,1 @@
-Trema チュートリアル
+Trema チュートリアル [pptx] (https://github.com/trema/trema/wiki/trema-tutorial-ja.pptx), [pdf] (https://github.com/trema/trema/wiki/trema-tutorial-ja.pdf)
