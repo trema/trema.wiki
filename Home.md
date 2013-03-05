@@ -1,6 +1,6 @@
 * [[Quick Start]]
 * [[Trema Tutorial]]
-
+* [[10 Things to Know Before Building OpenFlow Controller on Top of Trema]]
 
 ## 日本語
 
