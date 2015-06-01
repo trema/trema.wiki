@@ -1,16 +1,9 @@
 # FAQ
 
-### Why did change the port number to 6653?
-
-6653 has been defined in openflow 1.0.2. [#333](https://github.com/trema/trema/issues/333)
-
-https://www.opennetworking.org/images/stories/downloads/sdn-resources/onf-specifications/openflow/openflow-spec-v1.0.2.pdf
-
 ### How do I change the default OpenFlow port number (6653/tcp) to 6633?
 
-There are two ways: [#334](https://github.com/trema/trema/issues/334)
-* Use `--port` option at command line
-* Specify `port NNNN` parameter in the configuration file (`trema.conf` or `~/.trema.conf`)
+Use `--port` option at command line
+
 
 ### Can I install Trema on Ubuntu 14.04?
 
