@@ -2,7 +2,11 @@
 
 ### How do I change the default OpenFlow port number (6653/tcp) to 6633?
 
-Use `--port` option at command line
+Use `--port` option at command line.
+
+```bash
+trema run --port 1234 my_controller.rb
+```
 
 
 ### Can I install Trema on Ubuntu 14.04?
